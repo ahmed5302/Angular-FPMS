@@ -1,0 +1,56 @@
+<div class="card" *ngIf="summary && summary.assetAllocation.length > 0">
+  <h3 class="card-title">Asset Allocation Breakdown</h3>
+
+  <div class="breakdown-list">
+    <div *ngFor="let allocation of summary.assetAllocation" class="breakdown-item">
+      <div class="breakdown-header">
+        <div class="breakdown-info">
+          <h4 class="asset-type">{{ allocation.assetType }}</h4>
+          <div class="asset-stats">
+            <span class="stat-value">{{ allocation.value | currencyFormatter }}</span>
+            <span class="stat-percentage">{{ allocation.percentage | percentageFormatter:2 }} of portfolio</span>
+          </div>
+        </div>
+        <div class="breakdown-chart">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle
+              cx="40"
+              cy="40"
+              r="30"
+              fill="none"
+              stroke="var(--border-color)"
+              stroke-width="8"
+            ></circle>
+            <circle
+              cx="40"
+              cy="40"
+              r="30"
+              fill="none"
+              stroke="var(--primary-color)"
+              stroke-width="8"
+              [attr.stroke-dasharray]="(allocation.percentage / 100) * 188.5 + ' 188.5'"
+              stroke-dashoffset="0"
+              transform="rotate(-90 40 40)"
+            ></circle>
+            <text x="40" y="45" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text-primary)">
+              {{ allocation.percentage.toFixed(0) }}%
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="investments-list">
+        <div *ngFor="let investment of getInvestmentsByAssetType(allocation.assetType)" class="investment-row">
+          <div class="investment-name">{{ investment.assetName }}</div>
+          <div class="investment-details">
+            <span class="detail">{{ investment.quantity }} units</span>
+            <span class="detail">{{ investment.totalValue | currencyFormatter }}</span>
+            <span class="detail" [appHighlight]="getProfitLossType(investment.profitLoss)">
+              {{ investment.profitLoss | currencyFormatter }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

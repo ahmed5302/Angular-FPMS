@@ -1,0 +1,36 @@
+<div class="investments-table" *ngIf="recentInvestments.length > 0">
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Asset Name</th>
+          <th>Type</th>
+          <th>Quantity</th>
+          <th>Current Value</th>
+          <th>Profit/Loss</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let investment of recentInvestments">
+          <td class="asset-name">{{ investment.assetName }}</td>
+          <td>
+            <span class="badge">{{ investment.assetType }}</span>
+          </td>
+          <td>{{ investment.quantity }}</td>
+          <td>{{ investment.totalValue | currencyFormatter }}</td>
+          <td [appHighlight]="getProfitLossType(investment.profitLoss)">
+            {{ investment.profitLoss | currencyFormatter }}
+            <span class="percentage">({{ investment.profitLossPercentage | percentageFormatter }})</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="view-all">
+    <a routerLink="/investments" class="btn btn-primary">View All Investments</a>
+  </div>
+</div>
+<div *ngIf="recentInvestments.length === 0" class="no-data">
+  <p>No investments found</p>
+  <a routerLink="/investments" class="btn btn-primary">Add Investment</a>
+</div>

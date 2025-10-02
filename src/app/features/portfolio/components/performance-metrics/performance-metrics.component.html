@@ -1,0 +1,59 @@
+<div class="card" *ngIf="summary">
+  <h3 class="card-title">Performance Metrics</h3>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-header">
+        <span class="metric-label">Total Portfolio Value</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23"></line>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+      </div>
+      <div class="metric-value">{{ summary.totalValue | currencyFormatter }}</div>
+      <div class="metric-description">Current market value of all assets</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-header">
+        <span class="metric-label">Total Investment</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+      </div>
+      <div class="metric-value">{{ summary.totalInvestment | currencyFormatter }}</div>
+      <div class="metric-description">Total amount invested</div>
+    </div>
+
+    <div class="metric-card" [class.positive]="profitLossType === 'positive'" [class.negative]="profitLossType === 'negative'">
+      <div class="metric-header">
+        <span class="metric-label">Total Profit/Loss</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" *ngIf="profitLossType === 'positive'"></polyline>
+          <polyline points="17 6 23 6 23 12" *ngIf="profitLossType === 'positive'"></polyline>
+          <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" *ngIf="profitLossType === 'negative'"></polyline>
+          <polyline points="17 18 23 18 23 12" *ngIf="profitLossType === 'negative'"></polyline>
+        </svg>
+      </div>
+      <div class="metric-value" [appHighlight]="profitLossType">
+        {{ summary.totalProfitLoss | currencyFormatter }}
+      </div>
+      <div class="metric-description">
+        <span [appHighlight]="profitLossType">{{ returnOnInvestment | percentageFormatter }}</span> return on investment
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-header">
+        <span class="metric-label">Asset Diversity</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="2" x2="12" y2="12"></line>
+          <line x1="12" y1="12" x2="16" y2="16"></line>
+        </svg>
+      </div>
+      <div class="metric-value">{{ summary.assetAllocation.length }}</div>
+      <div class="metric-description">Different asset types in portfolio</div>
+    </div>
+  </div>
+</div>

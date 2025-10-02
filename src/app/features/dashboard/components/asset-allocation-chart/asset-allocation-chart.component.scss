@@ -1,0 +1,13 @@
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.no-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,10 @@
+<div class="chart-container" *ngIf="summary && summary.assetAllocation.length > 0">
+  <canvas baseChart
+    [data]="doughnutChartData"
+    [options]="doughnutChartOptions"
+    type="doughnut">
+  </canvas>
+</div>
+<div *ngIf="!summary || summary.assetAllocation.length === 0" class="no-data">
+  <p>No asset allocation data available</p>
+</div>

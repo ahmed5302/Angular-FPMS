@@ -1,0 +1,46 @@
+<div class="summary-grid" *ngIf="summary">
+  <div class="summary-card">
+    <div class="summary-icon primary">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="1" x2="12" y2="23"></line>
+        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+      </svg>
+    </div>
+    <div class="summary-content">
+      <p class="summary-label">Total Value</p>
+      <h3 class="summary-value">{{ summary.totalValue | currencyFormatter }}</h3>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-icon secondary">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+      </svg>
+    </div>
+    <div class="summary-content">
+      <p class="summary-label">Total Investment</p>
+      <h3 class="summary-value">{{ summary.totalInvestment | currencyFormatter }}</h3>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-icon" [class.positive]="profitLossType === 'positive'" [class.negative]="profitLossType === 'negative'">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" *ngIf="profitLossType === 'positive'"></polyline>
+        <polyline points="17 6 23 6 23 12" *ngIf="profitLossType === 'positive'"></polyline>
+        <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" *ngIf="profitLossType === 'negative'"></polyline>
+        <polyline points="17 18 23 18 23 12" *ngIf="profitLossType === 'negative'"></polyline>
+      </svg>
+    </div>
+    <div class="summary-content">
+      <p class="summary-label">Profit/Loss</p>
+      <h3 class="summary-value" [appHighlight]="profitLossType">
+        {{ summary.totalProfitLoss | currencyFormatter }}
+      </h3>
+      <p class="summary-percentage" [appHighlight]="profitLossType">
+        {{ summary.profitLossPercentage | percentageFormatter }}
+      </p>
+    </div>
+  </div>
+</div>

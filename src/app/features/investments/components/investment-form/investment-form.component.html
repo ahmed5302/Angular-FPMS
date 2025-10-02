@@ -1,0 +1,93 @@
+<form [formGroup]="investmentForm" (ngSubmit)="onSubmit()" class="investment-form">
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label" for="assetType">
+        Asset Type <span class="required">*</span>
+      </label>
+      <select 
+        id="assetType"
+        formControlName="assetType" 
+        class="form-control"
+        [class.invalid]="isFieldInvalid('assetType')">
+        <option [ngValue]="null">Select asset type</option>
+        <option *ngFor="let type of assetTypes" [ngValue]="type">{{ type }}</option>
+      </select>
+      <div *ngIf="isFieldInvalid('assetType')" class="error-message">
+        {{ getErrorMessage('assetType') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="assetName">
+        Asset Name <span class="required">*</span>
+      </label>
+      <input 
+        type="text"
+        id="assetName"
+        formControlName="assetName" 
+        class="form-control"
+        [class.invalid]="isFieldInvalid('assetName')"
+        placeholder="e.g., Apple Inc., Bitcoin">
+      <div *ngIf="isFieldInvalid('assetName')" class="error-message">
+        {{ getErrorMessage('assetName') }}
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label" for="quantity">
+        Quantity <span class="required">*</span>
+      </label>
+      <input 
+        type="number"
+        id="quantity"
+        formControlName="quantity" 
+        class="form-control"
+        [class.invalid]="isFieldInvalid('quantity')"
+        placeholder="0.00"
+        step="0.000001">
+      <div *ngIf="isFieldInvalid('quantity')" class="error-message">
+        {{ getErrorMessage('quantity') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="purchasePrice">
+        Purchase Price ($) <span class="required">*</span>
+      </label>
+      <input 
+        type="number"
+        id="purchasePrice"
+        formControlName="purchasePrice" 
+        class="form-control"
+        [class.invalid]="isFieldInvalid('purchasePrice')"
+        placeholder="0.00"
+        step="0.01">
+      <div *ngIf="isFieldInvalid('purchasePrice')" class="error-message">
+        {{ getErrorMessage('purchasePrice') }}
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="purchaseDate">
+      Purchase Date <span class="required">*</span>
+    </label>
+    <input 
+      type="date"
+      id="purchaseDate"
+      formControlName="purchaseDate" 
+      class="form-control"
+      [class.invalid]="isFieldInvalid('purchaseDate')">
+    <div *ngIf="isFieldInvalid('purchaseDate')" class="error-message">
+      {{ getErrorMessage('purchaseDate') }}
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">
+      Review Investment
+    </button>
+  </div>
+</form>

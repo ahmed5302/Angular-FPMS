@@ -1,0 +1,46 @@
+<div class="review-container">
+  <div class="review-info">
+    <p class="info-text">Please review your investment details before submitting.</p>
+  </div>
+
+  <div class="review-grid">
+    <div class="review-item">
+      <span class="review-label">Asset Type:</span>
+      <span class="review-value">{{ formData.assetType }}</span>
+    </div>
+
+    <div class="review-item">
+      <span class="review-label">Asset Name:</span>
+      <span class="review-value">{{ formData.assetName }}</span>
+    </div>
+
+    <div class="review-item">
+      <span class="review-label">Quantity:</span>
+      <span class="review-value">{{ formData.quantity }}</span>
+    </div>
+
+    <div class="review-item">
+      <span class="review-label">Purchase Price:</span>
+      <span class="review-value">{{ (formData.purchasePrice ?? 0) | currencyFormatter }}</span>
+    </div>
+
+    <div class="review-item">
+      <span class="review-label">Purchase Date:</span>
+      <span class="review-value">{{ formData.purchaseDate | date: 'mediumDate' }}</span>
+    </div>
+
+    <div class="review-item highlight">
+      <span class="review-label">Total Investment:</span>
+      <span class="review-value total">{{ totalInvestment | currencyFormatter }}</span>
+    </div>
+  </div>
+
+  <div class="review-actions">
+    <button type="button" class="btn btn-secondary" (click)="onEdit()">
+      Edit
+    </button>
+    <button type="button" class="btn btn-primary" (click)="onConfirm()">
+      Confirm & Submit
+    </button>
+  </div>
+</div>

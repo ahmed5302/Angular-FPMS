@@ -1,0 +1,17 @@
+<div class="container portfolio">
+  <div class="portfolio-header">
+    <h2>Portfolio Analysis</h2>
+    <p class="subtitle">Detailed breakdown of your investment portfolio</p>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading" class="portfolio-content">
+    <app-performance-metrics [summary]="portfolioSummary$ | async"></app-performance-metrics>
+
+    <app-asset-breakdown 
+      [summary]="portfolioSummary$ | async"
+      [investments]="investments$ | async">
+    </app-asset-breakdown>
+  </div>
+</div>

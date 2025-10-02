@@ -1,0 +1,35 @@
+<div class="container investments">
+  <div class="investments-header">
+    <div>
+      <h2>Investment Management</h2>
+      <p class="subtitle">Add and manage your investment portfolio</p>
+    </div>
+    <button class="btn btn-primary" (click)="toggleForm()">
+      {{ showForm ? 'Cancel' : '+ Add Investment' }}
+    </button>
+  </div>
+
+  <div class="investments-content">
+    <div *ngIf="showForm" class="form-section card">
+      <h3 class="section-title">{{ showReview ? 'Review Investment' : 'New Investment' }}</h3>
+      
+      <app-investment-form 
+        *ngIf="!showReview"
+        (formSubmit)="onFormSubmit($event)">
+      </app-investment-form>
+
+      <app-investment-review
+        *ngIf="showReview && reviewData"
+        [formData]="reviewData"
+        (confirm)="onReviewConfirm($event)">
+      </app-investment-review>
+    </div>
+
+    <div class="list-section">
+      <app-investment-list
+        [investments]="investments$ | async"
+        (deleteInvestment)="onDeleteInvestment($event)">
+      </app-investment-list>
+    </div>
+  </div>
+</div>

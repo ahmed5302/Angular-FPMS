@@ -1,0 +1,77 @@
+.review-container {
+  max-width: 800px;
+}
+
+.review-info {
+  background: rgba(37, 99, 235, 0.1);
+  border-left: 4px solid var(--primary-color);
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+
+  .info-text {
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    margin: 0;
+  }
+}
+
+.review-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.review-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--background);
+  border-radius: 6px;
+
+  &.highlight {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--secondary-color);
+  }
+}
+
+.review-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.review-value {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+
+  &.total {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+  }
+}
+
+.review-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+  .review-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .review-actions {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}

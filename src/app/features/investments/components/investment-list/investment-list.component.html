@@ -1,0 +1,57 @@
+<div class="card">
+  <h3 class="list-title">All Investments</h3>
+
+  <div class="table-responsive" *ngIf="investments && investments.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Asset Name</th>
+          <th>Type</th>
+          <th>Quantity</th>
+          <th>Purchase Price</th>
+          <th>Current Price</th>
+          <th>Total Value</th>
+          <th>Profit/Loss</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let investment of investments">
+          <td class="asset-name">{{ investment.assetName }}</td>
+          <td>
+            <span class="badge">{{ investment.assetType }}</span>
+          </td>
+          <td>{{ investment.quantity }}</td>
+          <td>{{ investment.purchasePrice | currencyFormatter }}</td>
+          <td>{{ investment.currentPrice | currencyFormatter }}</td>
+          <td class="total-value">{{ investment.totalValue | currencyFormatter }}</td>
+          <td [appHighlight]="getProfitLossType(investment.profitLoss)">
+            {{ investment.profitLoss | currencyFormatter }}
+            <div class="percentage">{{ investment.profitLossPercentage | percentageFormatter }}</div>
+          </td>
+          <td>
+            <button 
+              class="btn-icon delete" 
+              (click)="onDelete(investment.id)"
+              title="Delete investment">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!investments || investments.length === 0" class="no-data">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="8" x2="12" y2="12"></line>
+      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </svg>
+    <p>No investments found</p>
+    <p class="hint">Add your first investment to get started</p>
+  </div>
+</div>
