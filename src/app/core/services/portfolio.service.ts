@@ -2,8 +2,8 @@ import { Injectable } from "@angular/core"
 import  { HttpClient } from "@angular/common/http"
 import {  Observable, of } from "rxjs"
 import { delay, tap, map } from "rxjs/operators"
-import {  Investment, AssetType, type PerformanceData } from "../models/investment.model"
-import  { PortfolioStore } from "../store/portfolio.store"
+import {  Investment, AssetType,  PerformanceData } from "../models/investment.model"
+import { PortfolioStore } from "../store/portfolio.store"
 
 @Injectable({
   providedIn: "root",

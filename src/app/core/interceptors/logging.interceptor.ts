@@ -1,12 +1,6 @@
 import { Injectable } from "@angular/core"
-import {
-  type HttpRequest,
-  type HttpHandler,
-  type HttpEvent,
-  type HttpInterceptor,
-  HttpResponse,
-} from "@angular/common/http"
-import type { Observable } from "rxjs"
+import {HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpResponse} from "@angular/common/http"
+import { Observable } from "rxjs"
 import { tap } from "rxjs/operators"
 
 @Injectable()

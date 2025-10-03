@@ -9,9 +9,6 @@ import { Router } from "@angular/router"
 export class HeaderComponent {
   constructor(public router: Router) {}
 
-  isActive(route: string): boolean {
-    return this.router.url.includes(route)
-  }
   getRoute(route: string): void {
     console.log(`Navigating to ${route} route`);
     this.router.navigate([`/${route}`]);

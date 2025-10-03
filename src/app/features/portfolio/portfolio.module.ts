@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core"
-import { RouterModule, type Routes } from "@angular/router"
+import { RouterModule, Routes } from "@angular/router"
 import { SharedModule } from "@app/shared/shared.module"
 import { PortfolioComponent } from "./portfolio.component"
 import { AssetBreakdownComponent } from "./components/asset-breakdown/asset-breakdown.component"

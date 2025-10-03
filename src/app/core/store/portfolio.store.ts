@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core"
-import { BehaviorSubject, type Observable } from "rxjs"
+import { BehaviorSubject, Observable } from "rxjs"
 import { map } from "rxjs/operators"
-import type { Investment, PortfolioSummary } from "../models/investment.model"
+import { Investment, PortfolioSummary } from "../models/investment.model"
 
 export interface PortfolioState {
   investments: Investment[]

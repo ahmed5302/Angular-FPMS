@@ -1,5 +1,5 @@
 import { Component, Input } from "@angular/core"
-import type { PortfolioSummary } from "@core/models/investment.model"
+import { PortfolioSummary } from "@core/models/investment.model"
 
 @Component({
   selector: "app-performance-metrics",

@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core"
-import { RouterModule, type Routes } from "@angular/router"
+import { RouterModule, Routes } from "@angular/router"
 import { SharedModule } from "@app/shared/shared.module"
 import { NgChartsModule } from "ng2-charts"
 import { DashboardComponent } from "./dashboard.component"

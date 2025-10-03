@@ -1,19 +1,13 @@
 <div class="container dashboard">
   <div class="dashboard-header">
-    <h2>Portfolio Dashboard</h2>
-    <p class="subtitle">Track your investments and monitor performance</p>
+    <h2>Dashboard</h2>
   </div>
 
-  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
 
   <div *ngIf="!isLoading" class="dashboard-content">
     <app-portfolio-summary [summary]="portfolioSummary$ | async"></app-portfolio-summary>
 
     <div class="grid grid-cols-2">
-      <div class="card">
-        <h3 class="card-title">Portfolio Performance</h3>
-        <app-performance-chart [data]="performanceData$ | async"></app-performance-chart>
-      </div>
 
       <div class="card">
         <h3 class="card-title">Asset Allocation</h3>

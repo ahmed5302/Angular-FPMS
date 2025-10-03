@@ -1,5 +1,5 @@
 import { Component, Input } from "@angular/core"
-import type { Investment, PortfolioSummary } from "@core/models/investment.model"
+import { Investment, PortfolioSummary } from "@core/models/investment.model"
 
 @Component({
   selector: "app-asset-breakdown",
